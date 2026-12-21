@@ -1,3 +1,17 @@
+Version 0.4.0
+Updated for Starsector 0.98.5a-RC10. Please report any bugs if you spot any.
+(TBH I just bumped up the version. Good excuse to push out minor changes though.)
+
+Patch Changes:
+- miscellaneous typo fixes
+- removed unused rules.csv lines from an old implementation of a questline
+- fixed one instance of duplicate text/options in the Luminary questline
+- made it more obvious what to do with the information the rugged ship captain at the bar gives you in the Luminary questline
+- "asking for opinions" is no longer removed as a dialogue option if you back out before spending any SP
+- added warning tooltip to the dialogue option that backs out of convincing two strangers to help you steal The Luminary after spending 1 SP
+- added dialogue option to awkwardly steer the conversation back to stealing The Luminary instead of sorting out their relationship like normal people
+- some text/dialogue changes/edits
+
 Version 0.3.2
 Patch Fixes:
 - fixed rare occurrence where revealing the second debris field in the first step of the "Finding The Luminary" mission failed due to "curr" being null. This happened if you saved after starting the mission, then loaded before having fully interacted with the first debris field. If you run into this issue, the workaround is to find the second debris field manually (the first debris field is very big, the second is very small).

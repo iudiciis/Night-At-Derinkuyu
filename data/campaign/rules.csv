@@ -602,9 +602,10 @@ naderin_ftl_askBar3d1,DialogOptionSelected,"$option == naderin_ftl_askBar3d1",,"
 
 They leave without another word. You watch them go, and notice that it's only seconds before they begin another spiel with another patron of the bar. It strikes you that their new target is a touch drunk and apparently enamoured by whatever they're talking about, no doubt already entangled up in whatever scheme is going on over there.","naderin_ftl_askBar3d2:Continue",
 naderin_ftl_askBar3d2,DialogOptionSelected,"$option == naderin_ftl_askBar3d2","SetTextHighlights ""passes are free""
-$global.naderin_ftl_seenBar = true","The rugged ship captain from earlier takes the chance to sit beside you, gulping down a frothy beverage from a wooden tankard. 
+$global.naderin_ftl_seenBar = true
+FireBest naderin_ftl_notAlreadyHavePass","The rugged ship captain from earlier takes the chance to sit beside you, gulping down a frothy beverage from a wooden tankard. 
 
-""Hah, scammers these days. Can you believe that they're peddling these 'passes' to The Luminary for several thousand creds?"" They make air quotes with a free hand, chuckling to themselves. ""Good thing you and I know passes are free, eh? Quartermaster's good to us like that.""","backToBar:Thank them for the chat and look around the bar",
+""Hah, scammers these days. Can you believe that they're peddling these 'passes' to The Luminary for several thousand creds?"" They make air quotes with a free hand, chuckling to themselves. ""Good thing you and I know passes are free, eh? Quartermaster's good to us like that.""","backToBar:Thank them for the chat and look around the bar","I have no idea what the difference is between this rule and postScammerRefused and why I have both but I'm too scared to merge them so I guess there's two now. Enjoy the minor difference in dialogue I guess"
 naderin_ftl_askBarRefuseA,DialogOptionSelected,"$option == naderin_ftl_askBarRefuseA",,"""Ah. Truly unfortunate.""
 
 Their shoulders droop as they begin to slink away. If not for a moment where they turn to glance back at you, their disappointment might have been believable.","naderin_ftl_postScammerRefused:Continue",
@@ -628,7 +629,8 @@ In a blur, they dash out of the bar and disappear entirely before you get a chan
 naderin_ftl_askBarCheckB,naderin_ftl_askBarCheckB,"$player.credits < 10000","SetEnabled naderin_ftl_askBarAcceptB false
 SetTooltip naderin_ftl_askBarAcceptB ""You don't have the 10,000 credits needed for this.""",,,
 naderin_ftl_postScammerRefused,DialogOptionSelected,"$option == naderin_ftl_postScammerRefused","SetTextHighlights ""passes are free""
-$global.naderin_ftl_seenBar = true","The rugged ship captain from earlier takes the chance to sit beside you, gulping down a frothy beverage from a wooden tankard. 
+$global.naderin_ftl_seenBar = true
+FireBest naderin_ftl_notAlreadyHavePass","The rugged ship captain from earlier takes the chance to sit beside you, gulping down a frothy beverage from a wooden tankard. 
 
 ""Hah, scammers these days. Can't believe they're peddling these 'passes' for several thousand creds."" They make air quotes with a free hand, chuckling to themselves. ""Good thing you and I know passes are free, eh? Quartermaster's good to us like that.""","backToBar:Thank them for the chat and look around the bar",
 naderin_ftl_postScammerPaidPoor,DialogOptionSelected,"$option == naderin_ftl_postScammerPaid
@@ -651,6 +653,7 @@ naderin_ftl_barOrderDrink,DialogOptionSelected,"$option == naderin_ftl_barOrderD
 
 It tastes bittersweet.","backToBar:Thank the bartender and glance around the bar",
 naderin_ftl_alreadyHavePass,naderin_ftl_alreadyHavePass,"$global.naderin_ftl_accessPass == true","SetTextHighlights ""already have a pass""","You recall that you already have a pass. Obtaining another will likely do nothing for you.",,
+naderin_ftl_notAlreadyHavePass,naderin_ftl_notAlreadyHavePass,"!$global.naderin_ftl_accessPass","AddTextSmall ""Unlocked dialogue option with the Quartermaster"" highlight",,,
 "#END Ask Bar Patrons",,,,,,
 ,,,,,,
 # Descend To The Docking Bay,,,,,,
@@ -752,9 +755,8 @@ naderin_ftl_visitLuminaryAskAround2b,DialogOptionSelected,"$option == naderin_ft
 
 The arguing quiets, and there's a chance for you to burn drive away at top speed unscathed.","naderin_ftl_visitLuminaryChallenge:Take advantage of this
 naderin_ftl_visitLuminaryAskAround3:Exit the conversation gracefully","Sometimes, I like to imagine that it takes a story point for John Starsector to be willing to get involved in an emotional situation, even if that is completely untrue"
-naderin_ftl_visitLuminaryAskAround3,DialogOptionSelected,"$option == naderin_ftl_visitLuminaryAskAround3","FireAll naderin_ftl_visitLuminaryOpts","It's too awkward to stay around those two, so you slowly take a step back. Then two, three...
-
-You're out. But you probably won't be successfully eavesdropping for any new information anytime soon.",,
+naderin_ftl_visitLuminaryAskAround3,DialogOptionSelected,"$option == naderin_ftl_visitLuminaryAskAround3","$global.naderin_ftl_askedAround = false
+FireAll naderin_ftl_visitLuminaryOpts","It's too awkward to stay around those two, so you slowly take a step back. Then two, three...",,
 naderin_ftl_visitLuminaryChallenge,DialogOptionSelected,"$option == naderin_ftl_visitLuminaryChallenge",,"You've always had a way with words. If you say the right ones, these two might lead you to exactly what you want.","naderin_ftl_visitLuminaryChallenge2a:""I'm sure that's not true.""
 naderin_ftl_visitLuminaryChallenge2b:""Are you willing to let Ol' Rick live out the rest of his cycles alone?""",
 naderin_ftl_visitLuminaryChallenge2a,DialogOptionSelected,"$option == naderin_ftl_visitLuminaryChallenge2a","$option = naderin_ftl_visitLuminaryChallenge2b
@@ -769,27 +771,29 @@ Though strangers to you, you're becoming more invested in their relationship tha
 
 ""What does it matter,"" they respond with a sniffle, ""when we've nothing in common? I've never done anything as exciting as they ever have.""","naderin_ftl_visitLuminaryChallenge4a:""Well, you can change that, can't you?""
 naderin_ftl_visitLuminaryChallenge4b:""I can think of one thing, actually.""",
-naderin_ftl_visitLuminaryChallenge4a,DialogOptionSelected,"$option == naderin_ftl_visitLuminaryChallenge4a",,"They both look at you.
+naderin_ftl_visitLuminaryChallenge4a,DialogOptionSelected,"$option == naderin_ftl_visitLuminaryChallenge4a","SetTooltip naderin_ftl_visitLuminaryChallenge5b ""You have the feeling that saying this will probably not help you.""","They both look at you.
 
 ""How?""","naderin_ftl_visitLuminaryChallenge5a:""Just hijack that Apogee over there.""
 naderin_ftl_visitLuminaryChallenge5b:""Go talk to Rick. Explain how you feel.""",
-naderin_ftl_visitLuminaryChallenge4b,DialogOptionSelected,"$option == naderin_ftl_visitLuminaryChallenge4b",,"They both look at you.
+naderin_ftl_visitLuminaryChallenge4b,DialogOptionSelected,"$option == naderin_ftl_visitLuminaryChallenge4b","SetTooltip naderin_ftl_visitLuminaryChallenge5c ""You have the feeling that saying this will probably not help you.""","They both look at you.
 
 ""What?""","naderin_ftl_visitLuminaryChallenge5a:""Hijacking that Apogee over there.""
 naderin_ftl_visitLuminaryChallenge5c:""Your willingness to be honest and vulnerable.""",
 naderin_ftl_visitLuminaryChallenge5a,DialogOptionSelected,"$option == naderin_ftl_visitLuminaryChallenge5a",,"""Wait, you want us to hijack the portboss' ship?""
 
 It's a reasonable suggestion, is it not? You explain it to them. It's exciting, there's a lot of people who'd be willing to help cover up they did it, and it'd certainly be quite the tale to tell Ol' Rick, wouldn't it?","naderin_ftl_visitLuminaryHijacking:Continue",
-naderin_ftl_visitLuminaryChallenge5b,DialogOptionSelected,"$option == naderin_ftl_visitLuminaryChallenge5b",,"""Explain how I feel?""
+naderin_ftl_visitLuminaryChallenge5b,DialogOptionSelected,"$option == naderin_ftl_visitLuminaryChallenge5b","SetTooltip naderin_ftl_visitLuminaryFriendship ""Saying this will most certainly cause them to not help you with The Luminary.""","""Explain how I feel?""
 
 It's a reasonable suggestion, is it not? You explain it to them. It's risky, sure. It'll either go somewhere, or it won't. But in either case they'll be able to move on with their lives, forward, or elsewhere. And they'll be able to say they did it. They tried their best. 
 
-And that's all that matters, isn't it? What's left to say?","naderin_ftl_visitLuminaryFriendship:One word. ""Go.""",
-naderin_ftl_visitLuminaryChallenge5c,DialogOptionSelected,"$option == naderin_ftl_visitLuminaryChallenge5c",,"""My... what?""
+And that's all that matters, isn't it? What's left to say?","naderin_ftl_visitLuminaryFriendship:One word. ""Go.""
+naderin_ftl_visitLuminaryChallenge5a:""...and the best expression of friendship is theft!""",
+naderin_ftl_visitLuminaryChallenge5c,DialogOptionSelected,"$option == naderin_ftl_visitLuminaryChallenge5c","SetTooltip naderin_ftl_visitLuminaryFriendship ""Saying this will most certainly cause them to not help you with The Luminary.""","""My... what?""
 
 What about that is there to be ashamed of? You explain it to them. You don't know them, but you know this: they're strong. In more ways than one. They have problems? Everyone has problems. But the difference between them and everyone else is in how those problems are dealt with. 
 
-And, you ask, what what's stopping them this time? What's the difference between then and now? There's a problem, they know the solution, what's left?","naderin_ftl_visitLuminaryFriendship:One word. ""Go.""",
+And, you ask, what what's stopping them this time? What's the difference between then and now? There's a problem, they know the solution, what's left?","naderin_ftl_visitLuminaryFriendship:One word. ""Go.""
+naderin_ftl_visitLuminaryChallenge5a:""...and the best solution here is theft!""",
 naderin_ftl_visitLuminaryHijacking,DialogOptionSelected,"$option == naderin_ftl_visitLuminaryHijacking",,"It takes you an hour of more convincing before the two of them come around to your idea. The plan is simple: Join the rabble of 'interior decorators' swapping in next break, sneak to the bridge controls with the help of a few disaffected fellow pirates, and plug in a trojan virus you conveniently have that'll autopilot the ship out of the docking bay and into space.
 
 And straight into the hands of your $shipOrFleet, though you neglect to mention that little tidbit.
@@ -1069,12 +1073,12 @@ Eventually, they kick you off the group call. Now you're in relative peace, save
 naderin_ftl_visitLuminaryHijackingEnd,DialogOptionSelected,"$option == naderin_ftl_visitLuminaryHijackingEnd",,"Now that you're alone with your thoughts, there's a few notes you're already making. Trusting unknowns on a critical operation? Their willingness to go along with the operation anyway when they were eventually convinced to? Their overall performance throughout? There's questions (including some from your ops chief to you), but no answers.
 
 Though, after you've left, you realise the most troubling question of all: you don't even know their names.","naderin_ftl_visitLuminaryFriendship2:Continue after a quick after-action report with your crew",
-naderin_ftl_visitLuminaryFriendship,DialogOptionSelected,"$option == naderin_ftl_visitLuminaryFriendship","AddXP 10000","Their cybernetic eye flickers. It's a second, two... then they turn and run for it. Barelling down the walkways, knocking people aside in a flurry of shouts and screams. The man with the scar is stunned, mouth agape as their eyes double back between you both.
+naderin_ftl_visitLuminaryFriendship,DialogOptionSelected,"$option == naderin_ftl_visitLuminaryFriendship","AddXP 10000","Their cybernetic eye flickers. It's a second, two... then they turn and run for it. They're barrelling down the walkways, knocking people aside in a flurry of shouts and screams. The man with the scar is stunned, mouth agape as their eyes double back between you both.
 
 ""All this time, you said what I never could."" He lowers his head, wondering. Then he raises it and looks you in the eye. ""I think I'll owe you a drink after all this, captain. Before that, though."" He winks at you. ""I've a friend to help."" 
 
-And then he's gone, racing after their friend, but to you someone you've never before met.","naderin_ftl_visitLuminaryFriendshipCont:Continue",
-naderin_ftl_visitLuminaryFriendshipCont,DialogOptionSelected,"$option == naderin_ftl_visitLuminaryFriendshipCont",,"You couldn't do it in the end. Manipulating them, even though they were strangers. But, perhaps, it's for the best. This job was always yours to finish in the end, and you'll see it through. One way or the other.
+And then he's gone, racing after their friend.","naderin_ftl_visitLuminaryFriendshipCont:Continue",
+naderin_ftl_visitLuminaryFriendshipCont,DialogOptionSelected,"$option == naderin_ftl_visitLuminaryFriendshipCont",,"You couldn't do it in the end. You couldn't go ahead manipulating them, even though they were strangers to you. But perhaps it's for the best. This job was always yours to finish in the end, and you'll see it through. One way or the other.
 
 Though, watching them leave, you realise you don't even know their names.","naderin_ftl_visitLuminaryFriendship2:Continue",
 naderin_ftl_visitLuminaryFriendship2,DialogOptionSelected,"$option == naderin_ftl_visitLuminaryFriendship2","FireAll naderin_ftl_visitLuminaryOpts","Time goes on, and you're back in front of The Luminary.
@@ -1137,7 +1141,8 @@ naderin_ftl_visitLuminaryMugging2e,DialogOptionSelected,"$option == naderin_ftl_
 FireBest DialogOptionSelected","Whether by conscience or active risk assessment of the situation at hand, you decide that the best course of action is to not do whatever it was you were going to do.",,
 naderin_ftl_visitLuminaryMugging3a,DialogOptionSelected,"$option == naderin_ftl_visitLuminaryMugging3a",,"You wave your TriPad in front of their face again. More credits, you demand!
 
-""I... no. Credits? You were just...?"" Fear shifts to defiance as they start struggling, hands striking out against the hands holding them down. ""No. That's not enough? Then suck vacuum, asshat.""","naderin_ftl_visitLuminaryMugging2a:Keep trying",
+""I... no. Credits? You were just...?"" Fear shifts to defiance as they start struggling, hands striking out against the hands holding them down. ""No. That's not enough? Then suck vacuum, asshat.""","naderin_ftl_visitLuminaryMugging2a:Keep trying
+naderin_ftl_visitLuminaryMugging2b:Back off, let them run",
 naderin_ftl_visitLuminaryMugging3b,DialogOptionSelected,"$option == naderin_ftl_visitLuminaryMugging3b","$option = naderin_ftl_visitLuminaryMugging2d
 $naderin_ftl_guilt++
 FireBest DialogOptionSelected",,,
@@ -1145,9 +1150,9 @@ naderin_ftl_visitLuminaryMugging3c,DialogOptionSelected,"$option == naderin_ftl_
 FireBest DialogOptionSelected","Your greed satisfied for now, you decide not to push your luck.",,
 naderin_ftl_visitLuminaryRevengeEnd,DialogOptionSelected,"$option == naderin_ftl_visitLuminaryRevengeEnd","FireAll naderin_ftl_visitLuminaryOpts
 FireBest naderin_ftl_possibleGuilt","With that over, it's back to the mission at hand.",,
-naderin_ftl_possibleGuilt,naderin_ftl_possibleGuilt,"$naderin_ftl_guilt > 0","$naderin_ftl_risk++","Actually... you feel a bit of something. It's a thin thread around your heart, a discordant note in a record left on repeat. 
+naderin_ftl_possibleGuilt,naderin_ftl_possibleGuilt,"$naderin_ftl_guilt > 0","$naderin_ftl_risk++","It seems, looking around at a pair bumping elbows and pointing at you, that a few of the pirates around here have taken notice of your antics. 
 
-What could it be?",,
+No more peace hiding amongst the crowd now. They're watching to see what you do next.",,
 naderin_ftl_visitLuminaryInspectOpt,naderin_ftl_visitLuminaryOpts,,,,"naderin_ftl_visitLuminaryInspect:Review what you know about The Luminary",
 naderin_ftl_visitLuminaryInspect,DialogOptionSelected,"$option == naderin_ftl_visitLuminaryInspect","Call $naderin_tdd_ref updateData
 Call $global.naderin_ftl_ref showShip
