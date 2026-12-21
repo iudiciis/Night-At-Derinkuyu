@@ -1,6 +1,5 @@
 Version 0.4.0
 Updated for Starsector 0.98.5a-RC10. Please report any bugs if you spot any.
-(TBH I just bumped up the version. Good excuse to push out minor changes though.)
 
 Patch Changes:
 - miscellaneous typo fixes
@@ -11,6 +10,8 @@ Patch Changes:
 - added warning tooltip to the dialogue option that backs out of convincing two strangers to help you steal The Luminary after spending 1 SP
 - added dialogue option to awkwardly steer the conversation back to stealing The Luminary instead of sorting out their relationship like normal people
 - some text/dialogue changes/edits
+- minor change to Remy's contact tags
+- added a LICENSE and NOTICE file. This mod is now covered under the Apache 2.0 license.
 
 Version 0.3.2
 Patch Fixes:
