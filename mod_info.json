@@ -4,11 +4,11 @@
 	"author":"iudiciis",
 	"version":{
 		"major":0,
-		"minor":3,
-		"patch":2
+		"minor":4,
+		"patch":0
 	},
-	"description":"A story mod that currently adds two short quests, vaguely (but not really) related to Derinkuyu.",
-	"gameVersion":"0.98a-RC8",
+	"description":"A (short) story mod involving Derinkuyu Station.",
+	"gameVersion":"0.98.5a-RC10",
 	"jars":["jars/NightAtDerinkuyu.jar"],
 	"modPlugin":"data.scripts.NaderinModPlugin"
 }
