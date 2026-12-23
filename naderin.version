@@ -27,7 +27,7 @@
     # This is used to launch directly to the NexusMods page from in the game.
     # The ID is the number at the end of the mod's NexusMods page's URL
     # For example: https://www.nexusmods.com/starsector/mods/3 has a modNexusId of 3
-    #"modNexusId":3,
+    "modNexusId":149,
 
     # The current patch number
     # Notation is major.minor.patch; trailing zeros are ignored
